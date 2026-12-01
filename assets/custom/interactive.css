@@ -1,0 +1,817 @@
+/* ==========================================================================
+   AMPI Western Chapter - Interactive UI & Visual Polish Layer
+   ========================================================================== */
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Top scroll progress bar */
+.ampi-scroll-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 0%;
+	height: 3px;
+	background: linear-gradient(90deg, #0d3276 0%, #2563eb 55%, #f59e0b 100%);
+	z-index: 99999;
+	pointer-events: none;
+	transition: width 80ms linear;
+}
+
+/* ==========================================================================
+   Header, Navigation & Social Icons
+   ========================================================================== */
+.elementor-element-8808b62 {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+	transition: box-shadow 0.25s ease, background-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.elementor-element-8808b62.ampi-nav-scrolled {
+	background-color: rgba(255, 255, 255, 0.95) !important;
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	box-shadow: 0 8px 28px rgba(8, 28, 61, 0.12);
+}
+
+.elementor-element-7857f50 .elementor-item {
+	position: relative;
+	transition: color 0.2s ease;
+}
+
+.elementor-social-icon {
+	transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.elementor-social-icon:hover {
+	transform: translateY(-2px) scale(1.1);
+}
+
+/* ==========================================================================
+   Unified Buttons (Eliminate conflicting shrink jitter, add smooth lift)
+   ========================================================================== */
+.elementor-button,
+.elementor-button.elementor-animation-shrink {
+	transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.01em;
+}
+
+.elementor-button:hover,
+.elementor-button:focus,
+.elementor-button.elementor-animation-shrink:hover,
+.elementor-button.elementor-animation-shrink:focus {
+	transform: translateY(-2px) !important;
+	box-shadow: 0 10px 22px rgba(13, 50, 118, 0.24) !important;
+}
+
+.elementor-button:active,
+.elementor-button.elementor-animation-shrink:active {
+	transform: translateY(0) scale(0.98) !important;
+}
+
+/* Register + Limited Seats row alignment */
+.elementor-element-0757c16 {
+	align-items: center !important;
+	gap: 12px !important;
+}
+
+.elementor-element-523d80c {
+	background: #fffbeb !important;
+	border-color: #fcd34d !important;
+	color: #92400e !important;
+	padding: 8px 14px !important;
+	border-radius: 999px !important;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.elementor-element-523d80c p {
+	margin: 0 !important;
+}
+
+/* Newsletter Subscribe button polish */
+.elementor-121 .elementor-element.elementor-element-0314211 .elementor-button[type="submit"] {
+	border-radius: 10px !important;
+	padding: 12px 24px !important;
+}
+
+.elementor-121 .elementor-element.elementor-element-0314211 .elementor-button[type="submit"]:hover {
+	background-color: #f59e0b !important;
+	border-color: #f59e0b !important;
+	color: #081c3d !important;
+}
+
+.elementor-121 .elementor-element.elementor-element-0314211 .elementor-field {
+	border-radius: 10px !important;
+	transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.elementor-121 .elementor-element.elementor-element-0314211 .elementor-field:focus {
+	box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+	outline: none;
+}
+
+/* ==========================================================================
+   Hero & Subpage Banners
+   ========================================================================== */
+.elementor-element-1c703d8 {
+	position: relative;
+}
+
+.elementor-15 .elementor-element.elementor-element-1c703d8::before,
+.elementor-15 .elementor-element.elementor-element-1c703d8 > .elementor-background-slideshow::before {
+	background-image: linear-gradient(95deg, rgba(8, 28, 61, 0.9) 0%, rgba(13, 50, 118, 0.72) 55%, rgba(8, 28, 61, 0.28) 100%) !important;
+}
+
+/* Subpage banner readability & centering across all pages */
+div[data-elementor-type="wp-page"]:not(.elementor-15) > .e-parent:first-child::before {
+	background: linear-gradient(135deg, rgba(8, 28, 61, 0.78) 0%, rgba(13, 50, 118, 0.62) 100%) !important;
+}
+
+div[data-elementor-type="wp-page"]:not(.elementor-15) > .e-parent:first-child h1 {
+	text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+	letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Info Cards Fix (Date / Time / Speaker / Topic & Date / Place)
+   Replaces black top line, muddy shadow, uneven alignment & stacked Date/Place
+   ========================================================================== */
+.elementor-15 .elementor-element.elementor-element-959315f,
+.elementor-15 .elementor-element.elementor-element-586ac89 {
+	--e-con-grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	--e-con-grid-template-rows: auto !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	gap: 14px !important;
+	width: 100% !important;
+	align-items: stretch !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0,
+.elementor-15 .elementor-element.elementor-element-a3c617a,
+.elementor-15 .elementor-element.elementor-element-02314eb,
+.elementor-15 .elementor-element.elementor-element-287e3e6,
+.elementor-15 .elementor-element.elementor-element-8a8818d,
+.elementor-15 .elementor-element.elementor-element-1072f3c {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 14px 16px !important;
+	background-color: #f8fafc !important;
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 14px !important;
+	box-shadow: 0 4px 14px rgba(8, 28, 61, 0.06) !important;
+	display: flex !important;
+	align-items: center !important;
+	transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease, background-color 0.24s ease !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0:hover,
+.elementor-15 .elementor-element.elementor-element-a3c617a:hover,
+.elementor-15 .elementor-element.elementor-element-02314eb:hover,
+.elementor-15 .elementor-element.elementor-element-287e3e6:hover,
+.elementor-15 .elementor-element.elementor-element-8a8818d:hover,
+.elementor-15 .elementor-element.elementor-element-1072f3c:hover {
+	transform: translateY(-3px) !important;
+	background-color: #ffffff !important;
+	border-color: #93c5fd !important;
+	box-shadow: 0 12px 26px rgba(13, 50, 118, 0.14) !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0 .elementor-icon-box-wrapper,
+.elementor-15 .elementor-element.elementor-element-a3c617a .elementor-icon-box-wrapper,
+.elementor-15 .elementor-element.elementor-element-02314eb .elementor-icon-box-wrapper,
+.elementor-15 .elementor-element.elementor-element-287e3e6 .elementor-icon-box-wrapper,
+.elementor-15 .elementor-element.elementor-element-8a8818d .elementor-icon-box-wrapper,
+.elementor-15 .elementor-element.elementor-element-1072f3c .elementor-icon-box-wrapper {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	text-align: left !important;
+	gap: 14px !important;
+	width: 100% !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0 .elementor-icon-box-icon,
+.elementor-15 .elementor-element.elementor-element-a3c617a .elementor-icon-box-icon,
+.elementor-15 .elementor-element.elementor-element-02314eb .elementor-icon-box-icon,
+.elementor-15 .elementor-element.elementor-element-287e3e6 .elementor-icon-box-icon,
+.elementor-15 .elementor-element.elementor-element-8a8818d .elementor-icon-box-icon,
+.elementor-15 .elementor-element.elementor-element-1072f3c .elementor-icon-box-icon {
+	flex: 0 0 auto !important;
+	margin: 0 !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0 .elementor-icon,
+.elementor-15 .elementor-element.elementor-element-a3c617a .elementor-icon,
+.elementor-15 .elementor-element.elementor-element-02314eb .elementor-icon,
+.elementor-15 .elementor-element.elementor-element-287e3e6 .elementor-icon,
+.elementor-15 .elementor-element.elementor-element-8a8818d .elementor-icon,
+.elementor-15 .elementor-element.elementor-element-1072f3c .elementor-icon {
+	width: 44px !important;
+	height: 44px !important;
+	padding: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	border-radius: 11px !important;
+	background: linear-gradient(135deg, #081c3d 0%, #0d3276 100%) !important;
+	box-shadow: 0 4px 10px rgba(8, 28, 61, 0.2);
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0 .elementor-icon-box-title,
+.elementor-15 .elementor-element.elementor-element-a3c617a .elementor-icon-box-title,
+.elementor-15 .elementor-element.elementor-element-02314eb .elementor-icon-box-title,
+.elementor-15 .elementor-element.elementor-element-287e3e6 .elementor-icon-box-title,
+.elementor-15 .elementor-element.elementor-element-8a8818d .elementor-icon-box-title,
+.elementor-15 .elementor-element.elementor-element-1072f3c .elementor-icon-box-title {
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	margin: 0 0 3px 0 !important;
+	color: #081c3d !important;
+}
+
+.elementor-15 .elementor-element.elementor-element-02ff5e0 .elementor-icon-box-description,
+.elementor-15 .elementor-element.elementor-element-a3c617a .elementor-icon-box-description,
+.elementor-15 .elementor-element.elementor-element-02314eb .elementor-icon-box-description,
+.elementor-15 .elementor-element.elementor-element-287e3e6 .elementor-icon-box-description,
+.elementor-15 .elementor-element.elementor-element-8a8818d .elementor-icon-box-description,
+.elementor-15 .elementor-element.elementor-element-1072f3c .elementor-icon-box-description {
+	font-size: 14px !important;
+	line-height: 1.4 !important;
+	margin: 0 !important;
+	color: #334155 !important;
+}
+
+/* Main feature wrapper cards */
+.elementor-element-ac645ee,
+.elementor-element-1f8b6aa {
+	border: 1px solid #e2e8f0 !important;
+	border-radius: 16px !important;
+	box-shadow: 0 10px 30px rgba(8, 28, 61, 0.1) !important;
+	padding: 26px !important;
+	transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.elementor-element-ac645ee:hover,
+.elementor-element-1f8b6aa:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 16px 38px rgba(8, 28, 61, 0.16) !important;
+}
+
+/* ==========================================================================
+   Image, Member Card, Gallery & Sponsor Hover Polish
+   ========================================================================== */
+.elementor-element-2e2743e .elementor-widget-image img,
+.elementor-element-6c4c51b img,
+.elementor-element-bfd9357 img,
+.elementor-element-b7081a1 img {
+	border-radius: 12px !important;
+	box-shadow: 0 8px 24px rgba(8, 28, 61, 0.12);
+}
+
+.ampi-flyer-wrap {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: 12px;
+}
+
+.ampi-flyer-wrap img {
+	display: block;
+	width: 100%;
+	transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.ampi-flyer-wrap:hover img {
+	transform: scale(1.03);
+	filter: brightness(0.95);
+}
+
+/* Subtle hover-reveal preview button instead of obstructing images at rest */
+.ampi-preview-trigger {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	z-index: 5;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background: rgba(8, 28, 61, 0.86);
+	color: #fff;
+	padding: 7px 14px;
+	border-radius: 999px;
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+	backdrop-filter: blur(8px);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.ampi-flyer-wrap:hover .ampi-preview-trigger,
+.ampi-flyer-wrap:focus-within .ampi-preview-trigger,
+.ampi-preview-trigger:focus-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.ampi-preview-trigger:hover {
+	background: #0d3276;
+}
+
+/* Office Bearers & EC Members cards */
+.elementor-element-e400f36,
+.elementor-element-a169a72,
+.elementor-element-1a9b8f4,
+.elementor-element-d041447,
+.elementor-element-29a855a,
+.elementor-element-93f16b7,
+.elementor-element-63ae341,
+.elementor-element-3cb278a {
+	overflow: hidden;
+	border: 1px solid #e2e8f0 !important;
+	box-shadow: 0 6px 18px rgba(8, 28, 61, 0.08);
+	transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.elementor-element-e400f36:hover,
+.elementor-element-a169a72:hover,
+.elementor-element-1a9b8f4:hover,
+.elementor-element-d041447:hover,
+.elementor-element-29a855a:hover,
+.elementor-element-93f16b7:hover,
+.elementor-element-63ae341:hover,
+.elementor-element-3cb278a:hover {
+	transform: translateY(-5px);
+	border-color: #93c5fd !important;
+	box-shadow: 0 16px 34px rgba(8, 28, 61, 0.14);
+}
+
+.elementor-element-e400f36 img,
+.elementor-element-a169a72 img,
+.elementor-element-1a9b8f4 img,
+.elementor-element-d041447 img,
+.elementor-element-29a855a img,
+.elementor-element-93f16b7 img,
+.elementor-element-63ae341 img,
+.elementor-element-3cb278a img {
+	transition: transform 0.35s ease;
+}
+
+.elementor-element-e400f36:hover img,
+.elementor-element-a169a72:hover img,
+.elementor-element-1a9b8f4:hover img,
+.elementor-element-d041447:hover img,
+.elementor-element-29a855a:hover img,
+.elementor-element-93f16b7:hover img,
+.elementor-element-63ae341:hover img,
+.elementor-element-3cb278a:hover img {
+	transform: scale(1.04);
+}
+
+/* Gallery tabs & tiles (gallary.html) */
+.e-n-tabs-heading {
+	gap: 8px !important;
+	margin-bottom: 14px;
+}
+
+.e-n-tabs-heading .e-n-tab-title {
+	border-radius: 999px !important;
+	border: 1px solid #cbd5e1 !important;
+	padding: 10px 18px !important;
+	transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
+}
+
+.e-n-tabs-heading .e-n-tab-title:hover {
+	transform: translateY(-2px);
+}
+
+.e-gallery-item {
+	border-radius: 12px !important;
+	overflow: hidden !important;
+	box-shadow: 0 4px 14px rgba(8, 28, 61, 0.1);
+	transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.e-gallery-item:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(8, 28, 61, 0.2);
+}
+
+/* ==========================================================================
+   Hero Slideshow Controls
+   ========================================================================== */
+.ampi-hero-controls {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 20px;
+	z-index: 25;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	pointer-events: none;
+}
+
+.ampi-hero-controls > * {
+	pointer-events: auto;
+}
+
+.ampi-hero-btn {
+	width: 38px;
+	height: 38px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.38);
+	background: rgba(8, 28, 61, 0.65);
+	color: #fff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	font-size: 15px;
+	line-height: 1;
+	backdrop-filter: blur(8px);
+	transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ampi-hero-btn:hover {
+	background: #0d3276;
+	border-color: #fff;
+	transform: scale(1.08);
+}
+
+.ampi-hero-dots {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	background: rgba(8, 28, 61, 0.58);
+	backdrop-filter: blur(8px);
+}
+
+.ampi-hero-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	border: 0;
+	padding: 0;
+	background: rgba(255, 255, 255, 0.45);
+	cursor: pointer;
+	transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.ampi-hero-dot.is-active {
+	width: 24px;
+	background: #f59e0b;
+}
+
+.ampi-hero-counter {
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	color: #fff;
+	padding: 5px 11px;
+	border-radius: 999px;
+	background: rgba(8, 28, 61, 0.58);
+	backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   AMPICON 2026 Live Countdown Pill (compact, aligned cleanly)
+   ========================================================================== */
+.ampi-countdown-pill {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	align-self: flex-start;
+	width: fit-content;
+	max-width: 100%;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: linear-gradient(135deg, #081c3d 0%, #0d3276 100%);
+	color: #fff;
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	box-shadow: 0 6px 16px rgba(8, 28, 61, 0.18);
+}
+
+.ampi-countdown-pill span.ampi-cd-unit {
+	background: rgba(255, 255, 255, 0.16);
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Modal Lightbox
+   ========================================================================== */
+.ampi-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgba(8, 20, 44, 0.85);
+	backdrop-filter: blur(6px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.ampi-modal-backdrop.is-open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.ampi-modal-dialog {
+	position: relative;
+	max-width: min(900px, 95vw);
+	max-height: 92vh;
+	background: #fff;
+	border-radius: 14px;
+	overflow: hidden;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+	display: flex;
+	flex-direction: column;
+	transform: scale(0.95);
+	transition: transform 0.22s ease;
+}
+
+.ampi-modal-backdrop.is-open .ampi-modal-dialog {
+	transform: scale(1);
+}
+
+.ampi-modal-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	background: #081c3d;
+	color: #fff;
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ampi-modal-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ampi-modal-link,
+.ampi-modal-close {
+	border: 0;
+	border-radius: 8px;
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	text-decoration: none;
+	font-family: inherit;
+}
+
+.ampi-modal-link {
+	background: #f59e0b;
+	color: #081c3d;
+}
+
+.ampi-modal-link:hover {
+	background: #fbbf24;
+	color: #081c3d;
+}
+
+.ampi-modal-close {
+	background: rgba(255, 255, 255, 0.16);
+	color: #fff;
+}
+
+.ampi-modal-close:hover {
+	background: rgba(255, 255, 255, 0.28);
+}
+
+.ampi-modal-body {
+	overflow: auto;
+	background: #0f172a;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	padding: 12px;
+}
+
+.ampi-modal-body img {
+	max-width: 100%;
+	max-height: 78vh;
+	width: auto;
+	height: auto;
+	border-radius: 6px;
+	cursor: zoom-in;
+	transition: transform 0.25s ease;
+}
+
+.ampi-modal-body img.is-zoomed {
+	max-height: none;
+	transform: scale(1.35);
+	transform-origin: top center;
+	cursor: zoom-out;
+}
+
+/* ==========================================================================
+   Interactive Table Search & Filter Bar (Awards / Members)
+   ========================================================================== */
+.ampi-table-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 14px;
+	padding: 12px 14px;
+	background: #f4f7fb;
+	border: 1px solid #d7e1ef;
+	border-radius: 12px;
+}
+
+.ampi-table-search {
+	flex: 1 1 240px;
+	min-width: 200px;
+	padding: 9px 14px;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	font-size: 14px;
+	font-family: inherit;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ampi-table-search:focus {
+	border-color: #0d3276;
+	box-shadow: 0 0 0 3px rgba(13, 50, 118, 0.14);
+}
+
+.ampi-table-count {
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0d3276;
+	background: #e2eaf7;
+	padding: 6px 12px;
+	border-radius: 999px;
+}
+
+.ctm_awards_table tbody tr,
+.ctm_members_table tbody tr {
+	transition: background-color 0.15s ease;
+}
+
+.ctm_awards_table tbody tr:hover td,
+.ctm_members_table tbody tr:hover td {
+	background-color: #e9f0fb !important;
+}
+
+.ctm_awards_table tbody img {
+	cursor: pointer;
+	border-radius: 8px;
+	transition: transform 0.2s ease;
+}
+
+.ctm_awards_table tbody img:hover {
+	transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Scroll-to-Top Button & Toast Notifications
+   ========================================================================== */
+.ampi-back-to-top {
+	position: fixed;
+	right: 22px;
+	bottom: 24px;
+	z-index: 9990;
+	width: 44px;
+	height: 44px;
+	border-radius: 999px;
+	border: 2px solid rgba(255, 255, 255, 0.25);
+	background: #0d3276;
+	color: #fff;
+	font-size: 18px;
+	font-weight: 700;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 10px 24px rgba(8, 28, 61, 0.3);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(12px);
+	transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease, background-color 0.2s ease;
+}
+
+.ampi-back-to-top.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.ampi-back-to-top:hover {
+	background: #1d4ed8;
+	transform: translateY(-3px);
+}
+
+.ampi-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 26px;
+	transform: translate(-50%, 16px);
+	z-index: 100001;
+	background: #081c3d;
+	color: #fff;
+	padding: 12px 20px;
+	border-radius: 10px;
+	border-left: 4px solid #22c55e;
+	font-family: "Plus Jakarta Sans", Inter, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+.ampi-toast.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translate(-50%, 0);
+}
+
+.ampi-form-status {
+	margin-top: 10px;
+	padding: 10px 14px;
+	border-radius: 8px;
+	background: #ecfdf5;
+	border: 1px solid #86efac;
+	color: #166534;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+@media (max-width: 767px) {
+	.elementor-15 .elementor-element.elementor-element-959315f,
+	.elementor-15 .elementor-element.elementor-element-586ac89 {
+		--e-con-grid-template-columns: 1fr !important;
+		grid-template-columns: 1fr !important;
+	}
+
+	.ampi-hero-controls {
+		bottom: 10px;
+		gap: 8px;
+	}
+
+	.ampi-hero-btn {
+		width: 32px;
+		height: 32px;
+		font-size: 14px;
+	}
+
+	.ampi-preview-trigger {
+		opacity: 1;
+		transform: none;
+	}
+
+	.ampi-back-to-top {
+		right: 14px;
+		bottom: 14px;
+		width: 40px;
+		height: 40px;
+	}
+}
+
+@media (hover: none) {
+	.ampi-preview-trigger {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	* {
+		transition-duration: 0.01ms !important;
+	}
+}
